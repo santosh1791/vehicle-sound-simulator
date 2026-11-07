@@ -1,0 +1,8 @@
+# Build outputs & binaries
+*.apk
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

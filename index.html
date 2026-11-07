@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0e17">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Acoustic Motors • Vehicle Sound Simulator</title>
+  
+  <!-- Modern Typography from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Orbitron:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="mobile-container">
+    
+    <!-- Top Navigation & Brand Header -->
+    <header class="app-header">
+      <div class="header-content">
+        <button id="btn-header-back" class="nav-back-btn hidden" aria-label="Go Back">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+        <div class="brand-title-wrap">
+          <span class="brand-badge">PURE ACOUSTICS</span>
+          <h1 class="brand-title" id="page-title">ACOUSTIC MOTORS</h1>
+        </div>
+        <div class="header-status-indicator" id="header-status">
+          <span class="status-dot"></span>
+          <span class="status-text" id="status-text">READY</span>
+        </div>
+      </div>
+      
+      <!-- Breadcrumb Hierarchy Trail -->
+      <nav class="breadcrumb-trail" id="breadcrumbs" aria-label="Navigation Path">
+        <span class="crumb active" data-step="1">Categories</span>
+      </nav>
+    </header>
+
+    <!-- Main Dynamic Screen Content Area -->
+    <main class="app-main">
+      
+      <!-- ================= STEP 1: CATEGORY SELECTION ================= -->
+      <section id="screen-categories" class="screen-view active">
+        <div class="screen-hero">
+          <h2 class="section-heading">SELECT CATEGORY</h2>
+          <p class="section-subheading">Choose platform class to load engine acoustics</p>
+        </div>
+
+        <div class="category-grid">
+          <!-- 2-Wheelers Card -->
+          <button class="selection-card category-card" id="card-2wheelers" data-category="twoWheelers">
+            <div class="card-glow"></div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="type-pill">MOTORCYCLES & SCOOTERS</span>
+                <span class="counter-pill">6 BRANDS • 10 MODELS</span>
+              </div>
+              <h3 class="card-title">2-WHEELERS</h3>
+              <p class="card-desc">Superbikes, MotoGP, Scooters (Activa), V-Twins & Supercharged Racers.</p>
+              <div class="acoustic-tags">
+                <span class="acoustic-tag">Crossplane I4</span>
+                <span class="acoustic-tag">110cc Scooter</span>
+                <span class="acoustic-tag">Desmo V4</span>
+                <span class="acoustic-tag">45° V-Twin</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="action-label">EXPLORE BRANDS</span>
+              <span class="action-arrow">→</span>
+            </div>
+          </button>
+
+          <!-- 4-Wheelers Card -->
+          <button class="selection-card category-card" id="card-4wheelers" data-category="fourWheelers">
+            <div class="card-glow"></div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="type-pill">AUTOMOBILES</span>
+                <span class="counter-pill">6 BRANDS • 11 MODELS</span>
+              </div>
+              <h3 class="card-title">4-WHEELERS</h3>
+              <p class="card-desc">Naturally Aspirated V10 F1, 9,000 RPM Flat-Plane V8, Carrera V10 & Quad-Turbo Rotaries.</p>
+              <div class="acoustic-tags">
+                <span class="acoustic-tag">19,000 RPM F1 V10</span>
+                <span class="acoustic-tag">Flat-6 NA</span>
+                <span class="acoustic-tag">6.5L V12</span>
+                <span class="acoustic-tag">4-Rotor Wankel</span>
+              </div>
+            </div>
+            <div class="card-action">
+              <span class="action-label">EXPLORE BRANDS</span>
+              <span class="action-arrow">→</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= STEP 2: COMPANY SELECTION ================= -->
+      <section id="screen-companies" class="screen-view">
+        <div class="screen-hero">
+          <div class="hero-header-row">
+            <div>
+              <h2 class="section-heading" id="company-screen-title">SELECT MANUFACTURER</h2>
+              <p class="section-subheading" id="company-screen-subheading">Choose operating brand to view engine lineup</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="company-list" id="company-container">
+          <!-- Dynamically populated company cards -->
+        </div>
+      </section>
+
+      <!-- ================= STEP 3: MODEL SELECTION ================= -->
+      <section id="screen-models" class="screen-view">
+        <div class="screen-hero">
+          <h2 class="section-heading" id="model-screen-title">SELECT VEHICLE MODEL</h2>
+          <p class="section-subheading" id="model-screen-subheading">Choose model to launch procedural audio cockpit</p>
+        </div>
+
+        <div class="model-list" id="model-container">
+          <!-- Dynamically populated vehicle model cards -->
+        </div>
+      </section>
+
+      <!-- ================= STEP 4: SOUND SIMULATOR DECK ================= -->
+      <section id="screen-simulator" class="screen-view">
+        
+        <!-- Active Vehicle Information Banner -->
+        <div class="simulator-vehicle-header">
+          <div class="vehicle-info-block">
+            <span class="vehicle-class-tag" id="sim-vehicle-class">SUPERBIKE</span>
+            <h2 class="sim-vehicle-title" id="sim-vehicle-name">Yamaha YZF-R1</h2>
+            <p class="sim-engine-spec" id="sim-engine-spec">998cc Crossplane Inline-4 • 14,200 RPM Redline</p>
+          </div>
+          <div class="sound-fidelity-badge">
+            <span class="pulse-indicator"></span>
+            <span>SYNTHESIS ACTIVE</span>
+          </div>
+        </div>
+
+        <!-- Telemetry & Visualizer HUD Panel -->
+        <div class="hud-panel">
+          <!-- Real-Time Audio Canvas -->
+          <div class="canvas-wrapper">
+            <canvas id="audio-visualizer-canvas"></canvas>
+            <div class="canvas-overlay-badges">
+              <span class="canvas-badge">COMBUSTION HARMONICS</span>
+              <span class="canvas-badge redline-alert" id="limiter-badge">REV-LIMITER</span>
+            </div>
+          </div>
+
+          <!-- Digital Gauge Cluster -->
+          <div class="gauge-cluster">
+            <!-- RPM Tachometer & Radial Gauge -->
+            <div class="gauge-rpm-box">
+              <div class="rpm-digital">
+                <span class="rpm-label">ENGINE SPEED</span>
+                <span class="rpm-number" id="val-rpm">0</span>
+                <span class="rpm-unit">RPM</span>
+              </div>
+              <!-- RPM Progress Bar with Redline Sector -->
+              <div class="rpm-bar-track">
+                <div class="rpm-bar-fill" id="rpm-fill"></div>
+                <div class="rpm-bar-redline" id="rpm-redline-marker"></div>
+              </div>
+            </div>
+
+            <!-- Gear, Speed & Boost Readings -->
+            <div class="subgauges-grid">
+              <div class="subgauge-card gear-card">
+                <span class="subgauge-label">GEAR</span>
+                <span class="subgauge-value gear-val" id="val-gear">N</span>
+              </div>
+              <div class="subgauge-card speed-card">
+                <span class="subgauge-label">SPEED</span>
+                <span class="subgauge-value" id="val-speed">0</span>
+                <span class="subgauge-unit">KM/H</span>
+              </div>
+              <div class="subgauge-card boost-card" id="boost-gauge-box">
+                <span class="subgauge-label">BOOST</span>
+                <span class="subgauge-value" id="val-boost">0.0</span>
+                <span class="subgauge-unit">BAR</span>
+              </div>
+            </div>
+
+            <!-- UPGRADE: Real Road Load & 1-Person Payload Telemetry -->
+            <div class="road-load-cluster">
+              <div class="load-metric-row">
+                <div class="load-metric-label">
+                  <span class="load-dot"></span>
+                  <span>ROAD LOAD (1-PERSON 75KG LOAD)</span>
+                </div>
+                <span class="load-percentage" id="val-load">0%</span>
+              </div>
+              <div class="load-bar-track">
+                <div class="load-bar-fill" id="load-bar-fill"></div>
+              </div>
+              <div class="load-meta-pills">
+                <span class="meta-pill" id="pill-payload">PAYLOAD: 75 KG LOAD</span>
+                <span class="meta-pill" id="pill-drag">AERO DRAG: 0 N</span>
+                <span class="meta-pill active-tech" id="pill-audio-mode">HYBRID ACOUSTICS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Acoustic Profile & Environment Selector (RAW ENGINE vs REAL-WORLD AIR) -->
+        <div class="audio-environment-strip">
+          <span class="env-strip-label">ACOUSTIC ATMOSPHERE:</span>
+          <div class="audio-mode-buttons">
+            <button id="btn-sound-raw" class="sound-mode-btn active" title="Pure unadulterated engine harmonics, cylinder combustion and exhaust notes without air resistance">
+              <span class="mode-icon">🔥</span>
+              <span class="mode-text">RAW ENGINE</span>
+            </button>
+            <button id="btn-sound-air" class="sound-mode-btn" title="On-road realism with high-speed wind shearing roar and asphalt tire rumble">
+              <span class="mode-icon">💨</span>
+              <span class="mode-text">REAL-WORLD AIR</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Engine Ignition & Transmission Mode Row -->
+        <div class="engine-ignition-row">
+          <button id="btn-ignition" class="ignition-btn">
+            <span class="ignition-light"></span>
+            <span class="ignition-text">START ENGINE</span>
+          </button>
+          
+          <div class="drive-mode-selector">
+            <button class="mode-toggle active" id="btn-mode-drive" data-mode="drive">DRIVE (GEARS)</button>
+            <button class="mode-toggle" id="btn-mode-free" data-mode="neutral">FREE REV (N)</button>
+          </div>
+        </div>
+
+        <!-- CIRCULAR D-PAD THROTTLE & BRAKE CONTROLLER WHEEL -->
+        <div class="dpad-controller-card">
+          <div class="dpad-card-header">
+            <span class="dpad-heading">TACTILE D-PAD CONTROLLER</span>
+            <span class="dpad-instruction" id="dpad-instruction-text">DRAG UP: GAS • CENTER: HOLD • DOWN: BRAKE</span>
+          </div>
+
+          <!-- Circular Touch & Drag Wheel -->
+          <div class="dpad-wheel-stage">
+            <div class="dpad-wheel" id="dpad-wheel">
+              <!-- Radial Track Bezel -->
+              <div class="dpad-track-glow"></div>
+
+              <!-- Top Sector: Throttle Accelerate -->
+              <button class="dpad-sector dpad-sector-up" id="dpad-btn-up" aria-label="Throttle Accelerate">
+                <div class="sector-content">
+                  <svg class="dpad-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <polyline points="18 15 12 9 6 15"></polyline>
+                  </svg>
+                  <span class="sector-txt">THROTTLE</span>
+                </div>
+              </button>
+
+              <!-- Bottom Sector: Active Brake -->
+              <button class="dpad-sector dpad-sector-down" id="dpad-btn-down" aria-label="Brake and Decelerate">
+                <div class="sector-content">
+                  <span class="sector-txt">BRAKE</span>
+                  <svg class="dpad-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </div>
+              </button>
+
+              <!-- Left Sector: Quick Manual Downshift -->
+              <button class="dpad-sector dpad-sector-left" id="dpad-btn-left" aria-label="Manual Downshift">
+                <div class="sector-content">
+                  <svg class="dpad-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                  </svg>
+                  <span class="sector-txt">SHIFT -</span>
+                </div>
+              </button>
+
+              <!-- Right Sector: Quick Manual Upshift -->
+              <button class="dpad-sector dpad-sector-right" id="dpad-btn-right" aria-label="Manual Upshift">
+                <div class="sector-content">
+                  <span class="sector-txt">SHIFT +</span>
+                  <svg class="dpad-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </div>
+              </button>
+
+              <!-- Center Hub: CRUISE / HOLD SPEED & RPM -->
+              <button class="dpad-center-hub" id="dpad-btn-center" aria-label="Lock and Hold Current Speed & RPM">
+                <div class="center-hub-ring"></div>
+                <div class="center-hub-inner">
+                  <span class="center-hub-icon">◉</span>
+                  <span class="center-hub-title">HOLD</span>
+                  <span class="center-hub-sub">SPEED</span>
+                </div>
+              </button>
+
+              <!-- Floating Analog Puck (Tracks finger/mouse drag position) -->
+              <div class="dpad-thumb-puck" id="dpad-puck"></div>
+            </div>
+          </div>
+
+          <!-- Real-Time Analog D-Pad Feedback Strip -->
+          <div class="dpad-status-strip">
+            <span class="dpad-pill" id="badge-throttle-val">THROTTLE: 0%</span>
+            <span class="dpad-pill cruise-pill" id="badge-cruise-val">HOLD: OFF</span>
+            <span class="dpad-pill" id="badge-brake-val">BRAKE: 0%</span>
+          </div>
+        </div>
+
+        <!-- Acoustic Signature Description Footnote -->
+        <div class="acoustic-notes-card">
+          <div class="notes-header">
+            <span class="notes-icon">🔊</span>
+            <span class="notes-title">ACOUSTIC PROFILE</span>
+          </div>
+          <p class="notes-body" id="sim-sound-notes">
+            Dynamic cylinder pressure simulation with active harmonic synthesis and overrun backfires.
+          </p>
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Audio Scripts -->
+  <script src="vehicles.js"></script>
+  <script src="soundEngine.js"></script>
+  <script src="visualizer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
